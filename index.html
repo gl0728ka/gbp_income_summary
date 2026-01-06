@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地域収入と行動率 - サマリー版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title .icon {
+            font-size: 1.5em;
+        }
+        .box {
+            background: #f0f4ff;
+            padding: 20px;
+            border-left: 5px solid #667eea;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        .box h3 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+        .box ul {
+            margin-left: 20px;
+            color: #333;
+            line-height: 1.8;
+        }
+        .box li {
+            margin-bottom: 8px;
+        }
+        .box-nested ul {
+            margin-top: 8px;
+            margin-left: 20px;
+            font-size: 0.95em;
+            color: #555;
+        }
+        .box-nested li {
+            margin-bottom: 5px;
+        }
+        .arrow {
+            color: #667eea;
+            font-weight: bold;
+            display: inline-block;
+            margin: 0 5px;
+        }
+        .reason-box {
+            background: #fff9e6;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .reason-box h3 {
+            color: #856404;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+        .reason-box p {
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        .reason-box ul {
+            margin-left: 20px;
+            color: #333;
+            line-height: 1.8;
+        }
+        .reason-box li {
+            margin-bottom: 8px;
+        }
+        .highlight-bad {
+            background: #ffe6e6;
+            padding: 15px;
+            border-left: 4px solid #dc3545;
+            margin: 10px 0;
+            border-radius: 3px;
+        }
+        .highlight-bad p {
+            color: #333;
+            margin: 5px 0;
+        }
+        .example-bad {
+            color: #999;
+            text-decoration: line-through;
+        }
+        .example-good {
+            color: #28a745;
+            font-weight: 600;
+        }
+        .important-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe8b6 100%);
+            border: 2px solid #ffc107;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .important-box h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        .important-box p {
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        .hypothesis {
+            background: #f0f4ff;
+            border: 2px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .hypothesis h4 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.05em;
+        }
+        .hypothesis ul {
+            margin-left: 20px;
+            color: #333;
+            line-height: 1.8;
+        }
+        .hypothesis li {
+            margin-bottom: 8px;
+        }
+        .route-box {
+            border: 3px solid #667eea;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f8f9ff 100%);
+        }
+        .route-box.route-1 {
+            border-color: #0066cc;
+            background: linear-gradient(135deg, #e7f3ff 0%, #e7f3ff 100%);
+        }
+        .route-box.route-1 h3 {
+            color: #0066cc;
+        }
+        .route-box.route-2 {
+            border-color: #ff9800;
+            background: linear-gradient(135deg, #fffbf0 0%, #fffbf0 100%);
+        }
+        .route-box.route-2 h3 {
+            color: #ff9800;
+        }
+        .route-box.route-3 {
+            border-color: #28a745;
+            background: linear-gradient(135deg, #f0fff4 0%, #f0fff4 100%);
+        }
+        .route-box.route-3 h3 {
+            color: #28a745;
+        }
+        .route-box h3 {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        .route-content ul {
+            margin-left: 20px;
+            color: #333;
+            line-height: 1.8;
+        }
+        .route-content li {
+            margin-bottom: 10px;
+        }
+        .checklist {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .checklist ul {
+            margin-left: 20px;
+        }
+        .checklist li {
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .conclusion {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .conclusion p {
+            color: #155724;
+            font-weight: 500;
+            line-height: 1.8;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+        }
+        .footer p {
+            color: #666;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+        strong {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 地域収入と行動率の関係</h1>
+        </header>
+
+        <div class="content">
+            <!-- セクション① -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">📊</span>
+                    <span>①収入とGBP行動の"本当の関係"</span>
+                </div>
+
+                <div class="box">
+                    <h3>✔ 確かに影響は「ゼロではない」</h3>
+                    <ul>
+                        <li><strong>外構は高額商材</strong></li>
+                        <li><strong>世帯年収が低い地域ほど</strong>
+                            <div class="box-nested">
+                                <ul>
+                                    <li>「とりあえず検索」</li>
+                                    <li>「MAPで見るだけ」</li>
+                                    <li>行動しない層は増える</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li><span class="arrow">👉</span><strong>検索数は出るが、通話・Webが伸びにくい</strong><br><span style="color: #666; font-size: 0.95em;">これはデータ的にもあり得る。</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- セクション② -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">⚡</span>
+                    <span>②でも「決定打」にならない理由（ここ重要）</span>
+                </div>
+
+                <div class="reason-box">
+                    <h3>理由①：同じ地域でも行動が強い店が必ず存在する</h3>
+                    <p><strong>例：</strong></p>
+                    <ul>
+                        <li>大牟田・大分南 <span class="arrow">→</span> 行動弱め</li>
+                        <li>でも 筑紫野・久留米・佐賀 は 同じ九州圏・所得水準でも<strong>行動が強い</strong></li>
+                    </ul>
+                    <p style="margin-top: 12px; color: #333;"><span class="arrow">👉</span><strong>地域収入だけでは説明がつかない</strong></p>
+                </div>
+
+                <div class="reason-box">
+                    <h3>理由②：低所得エリアほど「意思決定は早い」</h3>
+                    <p style="font-size: 0.95em; color: #666; margin-bottom: 10px;">これ、現場感覚ある人ほど納得する。</p>
+                    <ul>
+                        <li>本気層は <strong>「相場を調べる」より 「ここに頼めそうか」を即判断</strong></li>
+                        <li>だから <span class="arrow">👉</span><strong>決め手があれば電話は早い</strong></li>
+                    </ul>
+                    <p style="margin-top: 12px; color: #333;"><strong>=  行動しないのは 「お金がない」より「理由がない」</strong></p>
+                </div>
+
+                <div class="reason-box">
+                    <h3>理由③：収入が低い地域ほど"安心材料"が効く</h3>
+                    <p><strong>行動を促すのは👇</strong></p>
+                    <ul>
+                        <li>価格感の目安</li>
+                        <li>実際の施工後の暮らし</li>
+                        <li>近隣施工事例</li>
+                        <li>人柄・会社の空気感</li>
+                    </ul>
+                    <p style="margin-top: 12px; color: #333;"><span class="arrow">👉</span><strong>これが伝わらないと 検索だけして離脱</strong></p>
+                </div>
+            </div>
+
+            <!-- セクション③ -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">🎯</span>
+                    <span>③アクション少ない店舗への"仮説の切り分け"</span>
+                </div>
+
+                <div class="hypothesis">
+                    <h4>仮説A：収入要因（補助仮説）</h4>
+                    <ul>
+                        <li>本気検討層の母数が少ない</li>
+                        <li>高額全面外構より <span class="arrow">→</span> 部分工事・段階施工ニーズ</li>
+                    </ul>
+                    <p style="margin-top: 12px; color: #333;"><span class="arrow">👉</span><strong>対策</strong></p>
+                    <ul>
+                        <li>投稿・写真で <strong>「小さく始められる」訴求</strong></li>
+                        <li>価格帯レンジをぼかして示す</li>
+                    </ul>
+                </div>
+
+                <div class="hypothesis">
+                    <h4>仮説B：比較負け（主因）</h4>
+                    <ul>
+                        <li>競合と並んだ時に <strong>「ここにする理由」が1秒で伝わらない</strong></li>
+                    </ul>
+                    <p style="margin-top: 12px; color: #333;"><span class="arrow">👉</span><strong>対策</strong></p>
+                    <ul>
+                        <li><strong>「誰向けの店か」を明文化</strong><br><span style="font-size: 0.9em; color: #666;">（共働き／子育て／リフォーム併用 等）</span></li>
+                    </ul>
+                </div>
+
+                <div class="hypothesis">
+                    <h4>仮説C：検索意図ミスマッチ（かなり重要）</h4>
+                    <ul>
+                        <li>「外構 おしゃれ」で検索 <span class="arrow">→</span> 高級寄り施工が並ぶ <span class="arrow">→</span> 価格的に心理ブレーキ</li>
+                    </ul>
+                    <p style="margin-top: 12px; color: #333;"><span class="arrow">👉</span><strong>対策</strong></p>
+                    <ul>
+                        <li>投稿で <strong>「現実的」「等身大」「この地域の施工」感</strong>を出す</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- セクション④ -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">🚀</span>
+                    <span>④次の一手</span>
+                </div>
+
+                <div class="box">
+                    <h3>Cタイプ店舗で実施すべき詳細分析</h3>
+                    <p style="margin-bottom: 15px; color: #333;"><strong>対象：</strong>通話 or Webが一番弱い1店舗</p>
+                    <p style="color: #333; margin-bottom: 10px;"><strong>そのGBPの：</strong></p>
+                    <ul>
+                        <li>1〜5枚目の写真</li>
+                        <li>投稿3本</li>
+                        <li>口コミ最新10件</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ここからのおすすめルート -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">🗺️</span>
+                    <span>ここからのおすすめルート（どれも相性いい）</span>
+                </div>
+
+                <!-- ルート1 -->
+                <div class="route-box route-1">
+                    <h3>1️⃣ Cタイプ1店舗を"改善実験場"にする</h3>
+                    <div class="route-content">
+                        <p style="color: #333; margin-bottom: 12px;"><strong>写真・投稿・訴求を3ヶ月だけ変えて → 行動率が動くかを見る</strong></p>
+                        <p style="color: #0066cc; font-weight: 600; margin-bottom: 12px;">（これが一番説得力ある）</p>
+                        <div class="checklist">
+                            <strong style="color: #0066cc;">実施内容：</strong>
+                            <ul>
+                                <li>写真・投稿・訴求を全面リニューアル</li>
+                                <li>3ヶ月の実験期間を設定</li>
+                                <li>行動率（通話・Web）の推移を記録</li>
+                                <li>データで「地域要因は主因ではない」を実証</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ルート2 -->
+                <div class="route-box route-2">
+                    <h3>2️⃣ 「地域別・刺さる訴求テンプレ」を作る</h3>
+                    <div class="route-content">
+                        <p style="color: #333; margin-bottom: 12px;"><strong>都市部／郊外／地方 → 高額全面／部分工事 → 他店舗展開しやすい</strong></p>
+                        <div class="checklist">
+                            <strong style="color: #ff9800;">実施内容：</strong>
+                            <ul>
+                                <li>地域タイプ×施工タイプで組み合わせテンプレを作成</li>
+                                <li>訴求メッセージを標準化</li>
+                                <li>他店舗がすぐに運用開始できる形に</li>
+                                <li>月1回の定期会議で進捗確認・改善</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ルート3 -->
+                <div class="route-box route-3">
+                    <h3>3️⃣ 上司向けに"納得させる言語化"を作る</h3>
+                    <div class="route-content">
+                        <p style="color: #333; margin-bottom: 12px;"><strong>「地域要因は前提、差は設計」→ 今日話した内容、資料にしたらかなり強い</strong></p>
+                        <div class="checklist">
+                            <strong style="color: #28a745;">資料構成：</strong>
+                            <ul>
+                                <li>同じ地域で行動差がある証拠（筑紫野 vs 大牟田）</li>
+                                <li>Cタイプ店舗の行動が弱い理由（3仮説）</li>
+                                <li>それぞれの仮説への対策（コントロール可能な施策）</li>
+                                <li>3ヶ月の実験→横展開の実行ロードマップ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="conclusion">
+                    <p>📌 <strong>3ルートは相互補完的：</strong></p>
+                    <p>ルート1（実験）で有効性を証明 → ルート2（テンプレ）で横展開 → ルート3（資料）で経営層の理解を得て予算・人員確保</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>「地域収入の差」は言い訳ではなく、むしろ「訴求設計の工夫」で逆転できる可能性が高い</p>
+        </div>
+    </div>
+</body>
+</html>
